@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-density="default">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Antigravity Management Platform</title>
+  <meta name="description"
+    content="A premium dashboard-style management system for the Antigravity Platform. Rebranded with a warm, earthy color palette.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="shortcut icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- App Wrapper -->
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="app-sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon-wrapper">
+          <i data-lucide="hexagon" class="brand-icon"></i>
+        </div>
+        <div class="brand-details">
+          <span class="brand-name">Antigravity</span>
+          <span class="brand-tagline">Management Platform</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <button class="nav-item active" data-page="dashboard" id="nav-dashboard">
+              <i data-lucide="home"></i>
+              <span>Dashboard</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-page="members" id="nav-members">
+              <i data-lucide="users"></i>
+              <span>Members</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-page="projects" id="nav-projects">
+              <i data-lucide="folder"></i>
+              <span>Projects</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-page="tracking" id="nav-tracking">
+              <i data-lucide="bar-chart-2"></i>
+              <span>Tracking</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-page="reports" id="nav-reports">
+              <i data-lucide="star"></i>
+              <span>Reports</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-page="settings" id="nav-settings">
+              <i data-lucide="settings"></i>
+              <span>Settings</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Decorative Brand Mascot / Plant Illustration -->
+      <div class="sidebar-decorative">
+        <svg class="plant-svg" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M50 110 C50 110 50 70 50 40" stroke="#BFA98A" stroke-width="3" stroke-linecap="round" fill="none" />
+          <path d="M50 85 C35 75 30 60 40 50 C48 42 50 65 50 85 Z" fill="#7A9E7E" opacity="0.85" />
+          <path d="M50 75 C65 65 70 50 60 40 C52 32 50 55 50 75 Z" fill="#7A9E7E" opacity="0.85" />
+          <path d="M50 55 C32 45 28 30 38 20 C46 12 50 35 50 55 Z" fill="#9BBFA0" opacity="0.8" />
+          <path d="M50 45 C68 35 72 20 62 10 C54 2 50 25 50 45 Z" fill="#9BBFA0" opacity="0.8" />
+        </svg>
+      </div>
+
+      <!-- User Profile Bottom Widget -->
+      <div class="sidebar-profile" id="user-profile-widget">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
+          alt="Admin Avatar" class="profile-avatar">
+        <div class="profile-info">
+          <span class="profile-name">Dr. Bennett</span>
+          <span class="profile-role">Administrator</span>
+        </div>
+        <button class="profile-dropdown-btn" id="profile-dropdown-trigger" aria-label="Toggle profile menu">
+          <i data-lucide="chevron-down"></i>
+        </button>
+        <div class="profile-dropdown-menu" id="profile-dropdown-menu">
+          <button class="dropdown-item" id="btn-quick-settings"><i data-lucide="sliders"></i> Settings</button>
+          <button class="dropdown-item" id="btn-logout"><i data-lucide="log-out"></i> Log out</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- Sticky Top Bar -->
+      <header class="top-bar">
+        <div class="top-bar-greeting">
+          <h1 id="dynamic-greeting">Good morning, Dr. Bennett</h1>
+          <p class="greeting-subtitle" id="dynamic-greeting-subtitle">Here's what's happening on your platform today.
+          </p>
+        </div>
+
+        <div class="top-bar-actions">
+          <!-- Search Bar -->
+          <div class="search-bar">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="global-search" placeholder="Search members, projects...">
+            <div class="search-results-overlay" id="search-results">
+              <!-- Rendered via JS -->
+            </div>
+          </div>
+
+          <!-- Date Badge -->
+          <div class="date-badge">
+            <i data-lucide="calendar"></i>
+            <span id="current-date-display">June 12, 2026</span>
+          </div>
+
+          <!-- Notifications Bell -->
+          <button class="icon-button notification-bell" id="bell-btn" aria-label="Toggle notifications">
+            <i data-lucide="bell"></i>
+            <span class="badge" id="notification-count">3</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Page Containers -->
+      <div class="page-container">
+
+        <!-- DASHBOARD PAGE -->
+        <section class="page active" id="page-dashboard">
+
+          <!-- KPI Grid (4 columns) -->
+          <div class="stat-grid">
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <div class="stat-icon-wrapper tint-primary">
+                  <i data-lucide="users"></i>
+                </div>
+                <span class="stat-label">Total Members</span>
+              </div>
+              <div class="stat-card-value">1,248</div>
+              <div class="stat-card-trend trend-up">
+                <i data-lucide="arrow-up-right"></i>
+                <span>4.5% <span class="trend-period">from last month</span></span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <div class="stat-icon-wrapper tint-secondary">
+                  <i data-lucide="calendar-check"></i>
+                </div>
+                <span class="stat-label">Avg Engagement</span>
+              </div>
+              <div class="stat-card-value">93.2%</div>
+              <div class="stat-card-trend trend-up">
+                <i data-lucide="arrow-up-right"></i>
+                <span>2.1% <span class="trend-period">from last month</span></span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <div class="stat-icon-wrapper tint-secondary">
+                  <i data-lucide="graduation-cap"></i>
+                </div>
+                <span class="stat-label">Avg Score</span>
+              </div>
+              <div class="stat-card-value">3.45</div>
+              <div class="stat-card-trend trend-down">
+                <i data-lucide="arrow-down-right"></i>
+                <span>0.04 <span class="trend-period">from last month</span></span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-card-header">
+                <div class="stat-icon-wrapper tint-primary">
+                  <i data-lucide="book-open"></i>
+                </div>
+                <span class="stat-label">Active Projects</span>
+              </div>
+              <div class="stat-card-value">42</div>
+              <div class="stat-card-trend trend-up">
+                <i data-lucide="arrow-up-right"></i>
+                <span>3 <span class="trend-period">from last month</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle Row (2 Columns) -->
+          <div class="dashboard-row grid-2">
+            <!-- Engagement Overview (Custom SVG Bar Chart) -->
+            <div class="dashboard-card chart-card">
+              <div class="card-header">
+                <h2>Engagement Overview</h2>
+                <div class="dropdown-wrapper">
+                  <select id="engagement-chart-filter" class="custom-select">
+                    <option value="This Week" selected>This Week</option>
+                    <option value="This Month">This Month</option>
+                    <option value="This Quarter">This Quarter</option>
+                  </select>
+                </div>
+              </div>
+              <div class="chart-container" id="bar-chart-container">
+                <!-- SVG Chart Rendered via JS -->
+              </div>
+            </div>
+
+            <!-- Recent Activity Feed -->
+            <div class="dashboard-card activity-card">
+              <div class="card-header">
+                <h2>Recent Activity</h2>
+                <button class="text-link-btn" id="view-all-activity-btn">View all</button>
+              </div>
+              <div class="activity-feed" id="activity-feed-list">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Row (2 Columns) -->
+          <div class="dashboard-row grid-2">
+            <!-- Recent Members Data Table -->
+            <div class="dashboard-card table-card">
+              <div class="card-header">
+                <h2>Recent Members</h2>
+                <button class="text-link-btn" id="view-all-members-btn">View all members</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table" id="dashboard-members-table">
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>ID</th>
+                      <th>Tier</th>
+                      <th>Score</th>
+                      <th>Engagement</th>
+                      <th>Status</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <!-- Loaded dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Upcoming Projects -->
+            <div class="dashboard-card upcoming-card">
+              <div class="card-header">
+                <h2>Upcoming Projects</h2>
+                <button class="text-link-btn" id="view-all-projects-btn">View all</button>
+              </div>
+              <div class="upcoming-list" id="dashboard-upcoming-list">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- MEMBERS PAGE -->
+        <section class="page" id="page-members">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Members</h1>
+              <p class="page-subtitle">Manage and view all platform members</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-outline" id="members-export-btn">
+                <i data-lucide="download"></i> Export
+              </button>
+              <button class="btn btn-primary" id="add-member-btn">
+                <i data-lucide="plus"></i> Add Member
+              </button>
+            </div>
+          </div>
+
+          <!-- Filters Row -->
+          <div class="filter-row">
+            <div class="search-input-wrapper">
+              <i data-lucide="search"></i>
+              <input type="text" id="member-search-filter" placeholder="Search members...">
+            </div>
+            <div class="select-wrapper">
+              <select id="member-tier-filter" class="custom-select">
+                <option value="All Tiers">All Tiers</option>
+                <option value="Tier 1">Tier 1</option>
+                <option value="Tier 2">Tier 2</option>
+                <option value="Tier 3">Tier 3</option>
+              </select>
+            </div>
+            <div class="select-wrapper">
+              <select id="member-status-filter" class="custom-select">
+                <option value="All">All Statuses</option>
+                <option value="Active">Active</option>
+                <option value="Inactive">Inactive</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+            <div class="select-wrapper">
+              <select id="member-sort-filter" class="custom-select">
+                <option value="Name">Sort By: Name</option>
+                <option value="Score">Sort By: Score</option>
+                <option value="Engagement">Sort By: Engagement</option>
+                <option value="Date Added">Sort By: Date Added</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Members Directory Card -->
+          <div class="dashboard-card table-card full-width">
+            <div class="table-responsive">
+              <table class="data-table sortable-table" id="members-main-table">
+                <thead>
+                  <tr>
+                    <th class="sort-header" data-sort="name">Member <i data-lucide="chevrons-up-down"></i></th>
+                    <th class="sort-header" data-sort="id">ID <i data-lucide="chevrons-up-down"></i></th>
+                    <th class="sort-header" data-sort="tier">Tier <i data-lucide="chevrons-up-down"></i></th>
+                    <th class="sort-header" data-sort="score">Score <i data-lucide="chevrons-up-down"></i></th>
+                    <th class="sort-header" data-sort="engagement">Engagement <i data-lucide="chevrons-up-down"></i>
+                    </th>
+                    <th class="sort-header" data-sort="joinDate">Joined <i data-lucide="chevrons-up-down"></i></th>
+                    <th class="sort-header" data-sort="status">Status <i data-lucide="chevrons-up-down"></i></th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Loaded dynamically -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination Controls -->
+            <div class="pagination-footer">
+              <span class="pagination-info" id="members-pagination-info">Showing 1-10 of 24 members</span>
+              <div class="pagination-buttons">
+                <button class="btn btn-icon-only" id="prev-page-btn" aria-label="Previous Page"><i
+                    data-lucide="chevron-left"></i></button>
+                <div class="pagination-numbers" id="pagination-numbers-container">
+                  <!-- Generated via JS -->
+                </div>
+                <button class="btn btn-icon-only" id="next-page-btn" aria-label="Next Page"><i
+                    data-lucide="chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECTS PAGE -->
+        <section class="page" id="page-projects">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Projects</h1>
+              <p class="page-subtitle">View and manage all active and upcoming projects</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-primary" id="add-project-btn">
+                <i data-lucide="plus"></i> Add Project
+              </button>
+            </div>
+          </div>
+
+          <!-- Projects Navigation Tabs -->
+          <div class="tab-navigation">
+            <button class="tab-btn active" data-tab="All Projects">All Projects</button>
+            <button class="tab-btn" data-tab="Active">Active</button>
+            <button class="tab-btn" data-tab="Upcoming">Upcoming</button>
+            <button class="tab-btn" data-tab="Completed">Completed</button>
+            <button class="tab-btn" data-tab="Archived">Archived</button>
+          </div>
+
+          <!-- Projects Grid -->
+          <div class="projects-grid" id="projects-list-grid">
+            <!-- Loaded dynamically -->
+          </div>
+        </section>
+
+        <!-- TRACKING PAGE -->
+        <section class="page" id="page-tracking">
+          <div class="page-header flex-wrap">
+            <div>
+              <h1 class="page-title">Tracking</h1>
+              <p class="page-subtitle">Mark and review engagement records</p>
+            </div>
+            <div class="header-actions flex-wrap gap-3">
+              <div class="date-picker-wrapper">
+                <label for="tracking-date-selector" class="sr-only">Select Date</label>
+                <input type="date" id="tracking-date-selector" class="custom-date-input">
+              </div>
+              <div class="select-wrapper">
+                <select id="tracking-project-selector" class="custom-select">
+                  <!-- Options loaded dynamically -->
+                </select>
+              </div>
+              <button class="btn btn-primary" id="save-tracking-records-btn">
+                <i data-lucide="save"></i> Save Records
+              </button>
+            </div>
+          </div>
+
+          <!-- Summary Row (Present, Absent, Late, Excused) -->
+          <div class="stat-grid mini-stat-grid mb-6">
+            <div class="stat-card mini-stat border-success">
+              <span class="mini-stat-label">Present</span>
+              <span class="mini-stat-value text-success" id="tracking-count-present">0</span>
+            </div>
+            <div class="stat-card mini-stat border-danger">
+              <span class="mini-stat-label">Absent</span>
+              <span class="mini-stat-value text-danger" id="tracking-count-absent">0</span>
+            </div>
+            <div class="stat-card mini-stat border-warning">
+              <span class="mini-stat-label">Late</span>
+              <span class="mini-stat-value text-warning" id="tracking-count-late">0</span>
+            </div>
+            <div class="stat-card mini-stat border-info">
+              <span class="mini-stat-label">Excused</span>
+              <span class="mini-stat-value text-info" id="tracking-count-excused">0</span>
+            </div>
+          </div>
+
+          <!-- Tracking Roll Table -->
+          <div class="dashboard-card table-card mb-6">
+            <div class="card-header border-none">
+              <h2>Roster and Status</h2>
+              <span class="card-subtitle">Changes will auto-save to browser session memory</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" id="tracking-roster-table">
+                <thead>
+                  <tr>
+                    <th>Member</th>
+                    <th>ID</th>
+                    <th>Tier</th>
+                    <th class="w-status-control">Status</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Engagement History Section -->
+          <div class="dashboard-card chart-card">
+            <div class="card-header">
+              <div>
+                <h2>Engagement History</h2>
+                <span class="card-subtitle">Interactive tracking trend chart over time</span>
+              </div>
+              <div class="header-actions">
+                <div class="toggle-group" id="history-chart-toggle">
+                  <button class="toggle-btn active" data-chart-view="aggregate">Aggregate</button>
+                  <button class="toggle-btn" data-chart-view="individual">Individual</button>
+                </div>
+                <!-- Selection dropdown for individual tracking (hidden by default) -->
+                <div class="select-wrapper" id="history-member-dropdown-wrapper" style="display: none;">
+                  <select id="history-member-selector" class="custom-select">
+                    <!-- Loaded via JS -->
+                  </select>
+                </div>
+                <button class="btn btn-outline btn-sm" id="export-history-csv-btn">
+                  <i data-lucide="download"></i> CSV
+                </button>
+              </div>
+            </div>
+            <div class="chart-container" id="line-chart-container">
+              <!-- Loaded dynamically via SVGs -->
+            </div>
+          </div>
+        </section>
+
+        <!-- REPORTS PAGE -->
+        <section class="page" id="page-reports">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Reports</h1>
+              <p class="page-subtitle">View and manage performance records</p>
+            </div>
+            <div class="header-actions">
+              <button class="btn btn-outline" id="reports-export-btn">
+                <i data-lucide="download"></i> Export
+              </button>
+              <button class="btn btn-primary" id="add-report-btn">
+                <i data-lucide="plus"></i> Add Report
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter Row -->
+          <div class="filter-row">
+            <div class="select-wrapper">
+              <select id="report-project-filter" class="custom-select">
+                <option value="All Projects">All Projects</option>
+                <!-- Loaded dynamically -->
+              </select>
+            </div>
+            <div class="select-wrapper">
+              <select id="report-tier-filter" class="custom-select">
+                <option value="All Tiers">All Tiers</option>
+                <option value="Tier 1">Tier 1</option>
+                <option value="Tier 2">Tier 2</option>
+                <option value="Tier 3">Tier 3</option>
+              </select>
+            </div>
+            <div class="select-wrapper">
+              <select id="report-period-filter" class="custom-select">
+                <option value="Q1">Period: Q1</option>
+                <option value="Q2">Period: Q2</option>
+                <option value="Q3">Period: Q3</option>
+                <option value="Q4">Period: Q4</option>
+                <option value="Annual">Period: Annual</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Reports Table -->
+          <div class="dashboard-card table-card mb-6">
+            <div class="table-responsive">
+              <table class="data-table" id="reports-main-table">
+                <thead>
+                  <tr>
+                    <th>Member</th>
+                    <th>Project</th>
+                    <th>Period</th>
+                    <th class="sort-header" data-sort="score">Score <i data-lucide="chevrons-up-down"></i></th>
+                    <th>Percentile</th>
+                    <th>Tier</th>
+                    <th>Remarks</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Score Distribution Graph -->
+          <div class="dashboard-card chart-card">
+            <div class="card-header border-none">
+              <div>
+                <h2>Score Distribution</h2>
+                <span class="card-subtitle">Aggregated distribution of academic performance across tiers</span>
+              </div>
+            </div>
+            <div class="chart-container" id="grouped-bar-chart-container">
+              <!-- SVG chart rendered via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS PAGE -->
+        <section class="page" id="page-settings">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Settings</h1>
+              <p class="page-subtitle">Platform and user account configuration</p>
+            </div>
+          </div>
+
+          <!-- Settings Sidebar Grid Layout -->
+          <div class="settings-grid">
+
+            <!-- Settings Navigation -->
+            <aside class="settings-navigation">
+              <ul>
+                <li>
+                  <button class="settings-tab-btn active" data-tab="profile">
+                    <i data-lucide="user"></i>
+                    <span>My Profile</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="settings-tab-btn" data-tab="platform">
+                    <i data-lucide="sliders"></i>
+                    <span>Platform</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="settings-tab-btn" data-tab="notifications">
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="settings-tab-btn" data-tab="security">
+                    <i data-lucide="shield"></i>
+                    <span>Security</span>
+                  </button>
+                </li>
+                <li>
+                  <button class="settings-tab-btn" data-tab="appearance">
+                    <i data-lucide="palette"></i>
+                    <span>Appearance</span>
+                  </button>
+                </li>
+              </ul>
+            </aside>
+
+            <!-- Settings Panes Content Area -->
+            <div class="settings-content-card">
+
+              <!-- Tab Profile -->
+              <div class="settings-pane active" id="settings-pane-profile">
+                <h2>My Profile</h2>
+                <span class="settings-pane-subtitle">Manage your account information and preferences.</span>
+
+                <div class="avatar-upload-section">
+                  <img
+                    src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150"
+                    alt="Profile avatar preview" class="profile-avatar-lg" id="profile-avatar-large">
+                  <div class="avatar-upload-controls">
+                    <label for="settings-avatar-input" class="btn btn-outline btn-sm pointer">Upload Photo</label>
+                    <input type="file" id="settings-avatar-input" accept="image/*" class="sr-only">
+                    <span class="avatar-hint-text">Recommended: 256×256px PNG or JPG.</span>
+                  </div>
+                </div>
+
+                <form id="profile-settings-form" class="form-grid mt-6">
+                  <div class="form-group">
+                    <label for="profile-first-name">First Name</label>
+                    <input type="text" id="profile-first-name" class="form-control" value="Olivia">
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-last-name">Last Name</label>
+                    <input type="text" id="profile-last-name" class="form-control" value="Bennett">
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-email">Email Address</label>
+                    <input type="email" id="profile-email" class="form-control" value="olivia.bennett@antigravity.edu">
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-phone">Phone Number</label>
+                    <input type="tel" id="profile-phone" class="form-control" value="+1 (555) 381-0182">
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-role">System Role</label>
+                    <input type="text" id="profile-role" class="form-control" value="Administrator" readonly>
+                  </div>
+                  <div class="form-group">
+                    <label for="profile-timezone">Timezone</label>
+                    <select id="profile-timezone" class="custom-select form-control">
+                      <option value="EST">Eastern Time (EST)</option>
+                      <option value="CST">Central Time (CST)</option>
+                      <option value="MST">Mountain Time (MST)</option>
+                      <option value="PST" selected>Pacific Time (PST)</option>
+                      <option value="GMT">Greenwich Mean Time (GMT)</option>
+                    </select>
+                  </div>
+                  <div class="form-actions-full">
+                    <button type="submit" class="btn btn-primary">Save Profile</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Tab Platform -->
+              <div class="settings-pane" id="settings-pane-platform">
+                <h2>Platform Settings</h2>
+                <span class="settings-pane-subtitle">Configure core system brand properties and grading scales.</span>
+
+                <form id="platform-settings-form" class="form-grid mt-6">
+                  <div class="form-group">
+                    <label for="platform-name">Platform Name</label>
+                    <input type="text" id="platform-name" class="form-control" value="Antigravity">
+                  </div>
+                  <div class="form-group">
+                    <label for="platform-tagline">Platform Tagline</label>
+                    <input type="text" id="platform-tagline" class="form-control" value="Management Platform">
+                  </div>
+                  <div class="form-group">
+                    <label for="platform-period">Current Period</label>
+                    <input type="text" id="platform-period" class="form-control" value="Semester 2">
+                  </div>
+                  <div class="form-group">
+                    <label for="platform-scoring">Scoring Scale</label>
+                    <select id="platform-scoring" class="custom-select form-control">
+                      <option value="4.0 GPA" selected>4.0 GPA</option>
+                      <option value="100 Point">100 Point Scale</option>
+                      <option value="Letter Grade">Letter Grade</option>
+                    </select>
+                  </div>
+                  <div class="form-group col-span-2">
+                    <label for="platform-tiers">Tier Labels (Comma Separated)</label>
+                    <input type="text" id="platform-tiers" class="form-control" value="Tier 1, Tier 2, Tier 3">
+                  </div>
+                  <div class="form-actions-full">
+                    <button type="submit" class="btn btn-primary">Save Platform Settings</button>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Tab Notifications -->
+              <div class="settings-pane" id="settings-pane-notifications">
+                <h2>Notifications</h2>
+                <span class="settings-pane-subtitle">Choose how you want to be notified of activity.</span>
+
+                <div class="notification-settings-list mt-6">
+                  <h3 class="settings-subheading">Email Notifications</h3>
+
+                  <div class="switch-item">
+                    <div class="switch-label-stack">
+                      <span class="switch-title">New member enrolled</span>
+                      <span class="switch-desc">Receive notifications when a new user registers.</span>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="email-notif-new-member" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="switch-item">
+                    <div class="switch-label-stack">
+                      <span class="switch-title">New report posted</span>
+                      <span class="switch-desc">Receive alerts when periodic performance reports are finalized.</span>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="email-notif-report-posted" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="switch-item">
+                    <div class="switch-label-stack">
+                      <span class="switch-title">Tracking updated</span>
+                      <span class="switch-desc">Receive summaries when roster logs are marked for classes.</span>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="email-notif-tracking-updated">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <h3 class="settings-subheading mt-6">In-App Notifications</h3>
+
+                  <div class="switch-item">
+                    <div class="switch-label-stack">
+                      <span class="switch-title">Activity feed updates</span>
+                      <span class="switch-desc">Show real-time activities directly in the global feed.</span>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="push-notif-activity-feed" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="switch-item">
+                    <div class="switch-label-stack">
+                      <span class="switch-title">Upcoming project reminders</span>
+                      <span class="switch-desc">Alerts for imminent classes and reviews.</span>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="push-notif-reminders" checked>
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tab Security -->
+              <div class="settings-pane" id="settings-pane-security">
+                <h2>Security Settings</h2>
+                <span class="settings-pane-subtitle">Update your password and review active device sessions.</span>
+
+                <h3 class="settings-subheading mt-6">Change Password</h3>
+                <form id="security-password-form" class="form-grid">
+                  <div class="form-group col-span-2">
+                    <label for="current-password">Current Password</label>
+                    <input type="password" id="current-password" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label for="new-password">New Password</label>
+                    <input type="password" id="new-password" class="form-control">
+                  </div>
+                  <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" class="form-control">
+                  </div>
+                  <div class="form-actions-full">
+                    <button type="submit" class="btn btn-primary">Update Password</button>
+                  </div>
+                </form>
+
+                <hr class="pane-divider">
+
+                <div class="security-toggles">
+                  <div class="switch-item pl-0">
+                    <div class="switch-label-stack">
+                      <span class="switch-title font-semibold">Two-Factor Authentication (2FA)</span>
+                      <span class="switch-desc">Add an extra layer of security using an authenticator app.</span>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="security-2fa-enabled">
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <hr class="pane-divider">
+
+                <h3 class="settings-subheading">Active Login Sessions</h3>
+                <div class="sessions-list" id="security-sessions-list">
+                  <!-- Generated via JS -->
+                </div>
+              </div>
+
+              <!-- Tab Appearance -->
+              <div class="settings-pane" id="settings-pane-appearance">
+                <h2>Appearance</h2>
+                <span class="settings-pane-subtitle">Customize the visual theme, accent color, and density scale.</span>
+
+                <div class="appearance-controls mt-6">
+                  <!-- Color Mode Selection -->
+                  <div class="control-group">
+                    <label class="appearance-label">Color Mode</label>
+                    <div class="segmented-control" id="appearance-theme-control">
+                      <button class="segmented-btn active" data-value="light">Light</button>
+                      <button class="segmented-btn" data-value="dark">Dark</button>
+                      <button class="segmented-btn" data-value="system">System</button>
+                    </div>
+                  </div>
+
+                  <!-- Accent Color Swatches -->
+                  <div class="control-group">
+                    <label class="appearance-label">Accent Color</label>
+                    <div class="accent-swatches" id="appearance-accent-control">
+                      <button class="swatch active" data-color="#C4522A" style="background-color: #C4522A;"
+                        title="Terracotta"></button>
+                      <button class="swatch" data-color="#7A9E7E" style="background-color: #7A9E7E;"
+                        title="Sage Green"></button>
+                      <button class="swatch" data-color="#3B82F6" style="background-color: #3B82F6;"
+                        title="Ocean Blue"></button>
+                      <button class="swatch" data-color="#8B5CF6" style="background-color: #8B5CF6;"
+                        title="Purple"></button>
+                      <button class="swatch" data-color="#EC4899" style="background-color: #EC4899;"
+                        title="Rose Pink"></button>
+                    </div>
+                  </div>
+
+                  <!-- UI Density -->
+                  <div class="control-group">
+                    <label class="appearance-label">UI Density</label>
+                    <div class="segmented-control" id="appearance-density-control">
+                      <button class="segmented-btn" data-value="compact">Compact</button>
+                      <button class="segmented-btn active" data-value="default">Default</button>
+                      <button class="segmented-btn" data-value="comfortable">Comfortable</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- NOTIFICATIONS DRAWER OVERLAY -->
+    <div class="drawer-overlay" id="notification-drawer-overlay"></div>
+    <aside class="drawer" id="notification-drawer">
+      <div class="drawer-header">
+        <h2>Notifications</h2>
+        <button class="icon-button" id="close-drawer-btn" aria-label="Close notification panel">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="drawer-actions">
+        <button class="text-link-btn" id="mark-all-read-btn">Mark all as read</button>
+      </div>
+      <div class="drawer-content" id="notification-list-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </aside>
+
+    <!-- GLOBAL MODAL CONTAINERS -->
+
+    <!-- Member Details Modal -->
+    <div class="modal-overlay" id="modal-member-detail-overlay">
+      <div class="modal-container xl-container">
+        <div class="modal-header">
+          <h2 class="modal-title">Member Profile</h2>
+          <button class="modal-close-btn" id="close-member-detail-modal"><i data-lucide="x"></i></button>
+        </div>
+        <div class="modal-body" id="member-detail-modal-body">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Add/Edit Member Modal -->
+    <div class="modal-overlay" id="modal-member-form-overlay">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h2 class="modal-title" id="member-form-title">Add New Member</h2>
+          <button class="modal-close-btn" id="close-member-form-modal"><i data-lucide="x"></i></button>
+        </div>
+        <form id="member-submit-form">
+          <input type="hidden" id="member-form-edit-id">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="member-first-name" class="required">First Name</label>
+                <input type="text" id="member-first-name" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="member-last-name" class="required">Last Name</label>
+                <input type="text" id="member-last-name" class="form-control" required>
+              </div>
+              <div class="form-group col-span-2">
+                <label for="member-email" class="required">Email Address</label>
+                <input type="email" id="member-email" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="member-tier" class="required">Tier</label>
+                <select id="member-tier" class="custom-select form-control" required>
+                  <option value="Tier 1" selected>Tier 1</option>
+                  <option value="Tier 2">Tier 2</option>
+                  <option value="Tier 3">Tier 3</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="member-status" class="required">Status</label>
+                <select id="member-status" class="custom-select form-control" required>
+                  <option value="active" selected>Active</option>
+                  <option value="inactive">Inactive</option>
+                  <option value="pending">Pending</option>
+                </select>
+              </div>
+              <div class="form-group col-span-2">
+                <label for="member-avatar">Profile Photo URL (Optional)</label>
+                <input type="text" id="member-avatar" class="form-control" placeholder="https://example.com/avatar.jpg">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" id="cancel-member-form-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="save-member-form-btn">Add Member</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add/Edit Project Modal -->
+    <div class="modal-overlay" id="modal-project-form-overlay">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h2 class="modal-title" id="project-form-title">Create Project</h2>
+          <button class="modal-close-btn" id="close-project-form-modal"><i data-lucide="x"></i></button>
+        </div>
+        <form id="project-submit-form">
+          <input type="hidden" id="project-form-edit-id">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-group col-span-2">
+                <label for="project-name" class="required">Project Name</label>
+                <input type="text" id="project-name" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="project-lead" class="required">Project Lead</label>
+                <input type="text" id="project-lead" class="form-control" placeholder="Dr. Bennett" required>
+              </div>
+              <div class="form-group">
+                <label for="project-location" class="required">Location / Room</label>
+                <input type="text" id="project-location" class="form-control" placeholder="Lab 305" required>
+              </div>
+              <div class="form-group col-span-2">
+                <label>Schedule Days</label>
+                <div class="checkbox-group" id="project-schedule-days">
+                  <label class="checkbox-label"><input type="checkbox" value="Mon"> Mon</label>
+                  <label class="checkbox-label"><input type="checkbox" value="Tue"> Tue</label>
+                  <label class="checkbox-label"><input type="checkbox" value="Wed"> Wed</label>
+                  <label class="checkbox-label"><input type="checkbox" value="Thu"> Thu</label>
+                  <label class="checkbox-label"><input type="checkbox" value="Fri"> Fri</label>
+                  <label class="checkbox-label"><input type="checkbox" value="Sat"> Sat</label>
+                  <label class="checkbox-label"><input type="checkbox" value="Sun"> Sun</label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="project-start-time" class="required">Start Time</label>
+                <input type="time" id="project-start-time" class="form-control" value="09:00" required>
+              </div>
+              <div class="form-group">
+                <label for="project-duration" class="required">Duration (minutes)</label>
+                <input type="number" id="project-duration" class="form-control" value="60" required>
+              </div>
+              <div class="form-group">
+                <label for="project-capacity" class="required">Max Capacity</label>
+                <input type="number" id="project-capacity" class="form-control" value="30" required>
+              </div>
+              <div class="form-group">
+                <label for="project-status" class="required">Status</label>
+                <select id="project-status" class="custom-select form-control" required>
+                  <option value="active" selected>Active</option>
+                  <option value="upcoming">Upcoming</option>
+                  <option value="completed">Completed</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </div>
+              <div class="form-group col-span-2">
+                <label for="project-progress">Initial Progress (%)</label>
+                <input type="range" id="project-progress" min="0" max="100" class="form-slider" value="0">
+                <span class="range-value" id="project-progress-value">0%</span>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" id="cancel-project-form-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="save-project-form-btn">Create Project</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Report Modal -->
+    <div class="modal-overlay" id="modal-report-form-overlay">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h2 class="modal-title">Add Academic Report</h2>
+          <button class="modal-close-btn" id="close-report-form-modal"><i data-lucide="x"></i></button>
+        </div>
+        <form id="report-submit-form">
+          <div class="modal-body">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="report-member-select" class="required">Select Member</label>
+                <select id="report-member-select" class="custom-select form-control" required>
+                  <!-- Populated via JS -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="report-project-select" class="required">Select Project</label>
+                <select id="report-project-select" class="custom-select form-control" required>
+                  <!-- Populated via JS -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="report-period" class="required">Report Period</label>
+                <select id="report-period" class="custom-select form-control" required>
+                  <option value="Q1">Q1</option>
+                  <option value="Q2" selected>Q2</option>
+                  <option value="Q3">Q3</option>
+                  <option value="Q4">Q4</option>
+                  <option value="Annual">Annual</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="report-score" class="required">GPA Score (0.00 - 4.00)</label>
+                <input type="number" id="report-score" min="0" max="4" step="0.01" class="form-control" value="3.50"
+                  required>
+              </div>
+              <div class="form-group col-span-2">
+                <label for="report-remarks">Remarks</label>
+                <textarea id="report-remarks" class="form-control" rows="3"
+                  placeholder="Excellent participation and high technical performance..."></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline" id="cancel-report-form-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add Report</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+
+</html>
